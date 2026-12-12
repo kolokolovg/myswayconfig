@@ -1,0 +1,5 @@
+* { bg: #242424; fg: #ffffff; accent: #3584e4; }
+window { background-color: #101010; }
+listview { background-color: #ff00ff; }
+element normal.normal { background-color: #00ff00; text-color: #ffffff; }
+element-text { text-color: #ffffff; }

@@ -1,0 +1,4 @@
+# Предпочитаемые приложения Xfce (используется Thunar через exo).
+# Терминал — foot; exo 4.20 ищет приложения по .desktop-файлам,
+# поэтому достаточно id приложения из /usr/share/applications/foot.desktop.
+TerminalEmulator=foot

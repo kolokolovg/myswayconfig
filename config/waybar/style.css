@@ -1,0 +1,107 @@
+* {
+    font-family: "FontAwesome", "JetBrains Mono", monospace;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(36, 36, 36, 0.94);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+tooltip {
+    background: #242424;
+    border: 1px solid #3584e4;
+    color: #ffffff;
+}
+
+tooltip label {
+    color: #ffffff;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 4px 1px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #9a9996;
+    box-shadow: none;
+    transition: all 120ms ease-in-out;
+}
+
+#workspaces button:hover {
+    background: #303030;
+    color: #ffffff;
+}
+
+#workspaces button.visible,
+#workspaces button.focused,
+#workspaces button.active {
+    color: #ffffff;
+    border-bottom: 2px solid #3584e4;
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background: #e01b24;
+    border-bottom-color: #e01b24;
+}
+
+#mode {
+    padding: 0 10px;
+    color: #3584e4;
+}
+
+#window {
+    color: #9a9996;
+    padding: 0 8px;
+}
+
+#tray,
+#custom-language,
+#pulseaudio,
+#backlight,
+#custom-nightlight,
+#network,
+#custom-system,
+#custom-notification,
+#clock,
+#custom-power {
+    padding: 0 6px;
+    margin: 3px 0;
+    background: transparent;
+    color: #ffffff;
+}
+
+#tray {
+    padding: 0 4px;
+}
+
+#pulseaudio.muted {
+    color: #e01b24;
+}
+
+/* Ночной режим: выключен — приглушённое солнце, включён — янтарная луна */
+#custom-nightlight.on {
+    color: #f9c46b;
+}
+
+#custom-nightlight.off {
+    color: #9a9996;
+}
+
+#network.disconnected {
+    color: #9a9996;
+}
+
+#custom-notification {
+    color: #3584e4;
+}
+
+#custom-power {
+    color: #e01b24;
+    padding-right: 12px;
+}

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Запуск пользовательской сессии sway из greetd/gtkgreet.
+#
+# greetd с source_profile=true уже прочитал /etc/profile и ~/.profile
+# (PATH, QT_QPA_PLATFORMTHEME, XCURSOR_THEME, XCURSOR_SIZE). А вот
+# XDG_CURRENT_DESKTOP/XDG_SESSION_DESKTOP/XDG_SESSION_TYPE раньше выставлял
+# SDDM из DesktopNames sway.desktop — greetd этого не делает, поэтому задаём
+# сами. Значение повторяет то, что давал SDDM (sway:wlroots).
+#
+# Подключается в /etc/greetd/config.toml как
+# gtkgreet -c $HOME/.config/sway/scripts/sway-session
+
+export XDG_CURRENT_DESKTOP="sway:wlroots"
+export XDG_SESSION_DESKTOP="sway:wlroots"
+export XDG_SESSION_TYPE=wayland
+
+cd "$HOME" 2>/dev/null || true
+exec sway

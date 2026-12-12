@@ -1,0 +1,51 @@
+* {
+    background-image: none;
+    box-shadow: none;
+}
+
+window {
+    background-color: rgba(24, 24, 24, 0.92);
+}
+
+button {
+    border-radius: 8px;
+    border-color: #3d3d3d;
+    border-style: solid;
+    border-width: 1px;
+    text-decoration-color: #ffffff;
+    color: #ffffff;
+    background-color: #242424;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+}
+
+button:focus, button:active, button:hover {
+    background-color: #3584e4;
+    color: #ffffff;
+    outline-style: none;
+}
+
+#lock {
+    background-image: url("/usr/share/icons/Papirus-Dark/24x24/actions/system-lock-screen.svg");
+}
+
+#logout {
+    background-image: url("/usr/share/icons/Papirus-Dark/24x24/actions/system-log-out.svg");
+}
+
+#suspend {
+    background-image: url("/usr/share/icons/Papirus-Dark/24x24/actions/system-suspend.svg");
+}
+
+#hibernate {
+    background-image: url("/usr/share/icons/Papirus-Dark/24x24/actions/system-suspend-hibernate.svg");
+}
+
+#shutdown {
+    background-image: url("/usr/share/icons/Papirus-Dark/24x24/actions/system-shutdown.svg");
+}
+
+#reboot {
+    background-image: url("/usr/share/icons/Papirus-Dark/24x24/actions/system-reboot.svg");
+}

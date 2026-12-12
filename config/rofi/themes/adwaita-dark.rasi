@@ -1,0 +1,155 @@
+/* Adwaita Dark для rofi: палитра Adwaita/Papirus, квадратные углы.
+ *
+ * Особенности rofi 2.0, проверенные на этой машине:
+ *  - пользовательская тема заменяет встроенную целиком (с `rofi -dump-theme`
+ *    видно только её), поэтому все нужные состояния расписаны явно;
+ *  - базовое правило `element { ... }` обязательно: без него rofi не рисует
+ *    фон строк и селекторы состояний игнорируются;
+ *  - имена состояний с точкой: element.normal.normal, element.selected.normal.
+ */
+
+* {
+    bg:     #242424;
+    bg-alt: #303030;
+    fg:     #ffffff;
+    fg-dim: #9a9996;
+    accent: #3584e4;
+    urgent: #e01b24;
+}
+
+window {
+    background-color: var(bg);
+    border:           1px;
+    border-color:     var(accent);
+    border-radius:    0;
+    padding:          8px;
+    width:            42%;
+}
+
+mainbox {
+    background-color: var(bg);
+    padding:          0;
+    border:           0;
+}
+
+inputbar {
+    background-color: var(bg-alt);
+    text-color:       var(fg);
+    padding:          6px 8px;
+    spacing:          6px;
+    border:           0;
+    border-radius:    0;
+}
+
+prompt {
+    background-color: transparent;
+    text-color:       var(accent);
+}
+
+entry {
+    background-color:  transparent;
+    text-color:        var(fg);
+    placeholder:       "Поиск…";
+    placeholder-color: var(fg-dim);
+}
+
+listview {
+    background-color: var(bg);
+    padding:          6px 0 0 0;
+    border:           0;
+    lines:            8;
+    dynamic:          true;
+    columns:          1;
+    spacing:          2px;
+    scrollbar:        true;
+    fixed-height:     false;
+}
+
+element {
+    padding:       5px 8px;
+    spacing:       8px;
+    border:        0;
+    border-radius: 0;
+}
+
+element-text {
+    background-color: inherit;
+    text-color:       inherit;
+}
+
+element-icon {
+    background-color: inherit;
+}
+
+/* Состояния строк: normal / urgent / active, в паре с selected / alternate */
+element.normal.normal {
+    background-color: var(bg);
+    text-color:       var(fg);
+}
+element.normal.urgent {
+    background-color: var(bg);
+    text-color:       var(urgent);
+}
+element.normal.active {
+    background-color: var(bg);
+    text-color:       var(accent);
+}
+
+element.selected.normal {
+    background-color: var(accent);
+    text-color:       #ffffff;
+}
+element.selected.urgent {
+    background-color: var(urgent);
+    text-color:       #ffffff;
+}
+element.selected.active {
+    background-color: var(accent);
+    text-color:       #ffffff;
+}
+
+element.alternate.normal {
+    background-color: var(bg-alt);
+    text-color:       var(fg);
+}
+element.alternate.urgent {
+    background-color: var(bg-alt);
+    text-color:       var(urgent);
+}
+element.alternate.active {
+    background-color: var(bg-alt);
+    text-color:       var(accent);
+}
+
+scrollbar {
+    width:            3px;
+    handle-width:     7px;
+    handle-color:     var(accent);
+    background-color: var(bg-alt);
+    border:           0;
+}
+
+message {
+    background-color: var(bg);
+    text-color:       var(fg-dim);
+    padding:          4px 8px;
+    border:           0;
+}
+
+message textbox,
+textbox {
+    background-color: transparent;
+}
+
+textbox-num-sep,
+num-filtered-rows,
+num-rows {
+    background-color: transparent;
+    text-color:       var(fg-dim);
+}
+
+overlay,
+case-indicator {
+    background-color: transparent;
+    text-color:       var(fg-dim);
+}

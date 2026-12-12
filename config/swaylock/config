@@ -1,0 +1,8 @@
+# Настройки swaylock. Цвет фона задаётся при вызове (-c 1e1e1e).
+# Индикатор раскладки особенно важен при us/ru: видно, какой язык активен
+# на экране блокировки, и не приходится вводить пароль вслепую.
+
+show-keyboard-layout
+indicator-caps-lock
+show-failed-attempts
+ignore-empty-password

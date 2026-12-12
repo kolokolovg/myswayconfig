@@ -1,0 +1,20 @@
+/* gtkgreet: обои как в сессии, тёмная полупрозрачная панель.
+ * Тема и иконки (Adwaita-dark, Papirus-Dark) задаются в
+ * /var/lib/greetd/.config/gtk-3.0/settings.ini. */
+
+window {
+    background-image: url("file:///usr/share/backgrounds/Resolute_Raccoon_Wallpaper_Dimmed_3840x2160.png");
+    background-size: cover;
+    background-position: center;
+}
+
+box#body {
+    background-color: rgba(27, 30, 32, 0.85);
+    border-radius: 14px;
+    padding: 36px 44px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+label {
+    color: #d8dee9;
+}

@@ -1,0 +1,14 @@
+# Профили мониторов. Kanshi применяет первый подходящий.
+profile laptop {
+    output eDP-1 enable mode 1920x1200 scale 1.25 position 0,0
+}
+
+profile hdmi {
+    output eDP-1 disable
+    output HDMI-A-1 enable mode 1920x1080 position 0,0
+}
+
+profile dp {
+    output eDP-1 disable
+    output DP-1 enable mode 1920x1080 position 0,0
+}

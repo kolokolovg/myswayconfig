@@ -1,0 +1,12 @@
+# Генерируется bar.sh при каждом запуске/перезапуске бара
+# (waybar/scripts/power-menu-xml.sh) — не для коммита.
+config/waybar/menus/power-profile.xml
+
+# Личные резервные копии правок, которые могут появиться при развёртывании.
+*.bak-*
+*~
+
+# App-state, не относящееся к Sway (живые ассоциации MIME и геометрия окон).
+# Файлы остаются в config/ для развёртывания, но не версионируются.
+config/mimeapps.list
+config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml

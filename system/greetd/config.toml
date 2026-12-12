@@ -1,0 +1,24 @@
+# greetd вместо SDDM.
+# Грейтер: cage (kiosk-композитор) + gtkgreet (GTK3).
+# Сессия: sway через обёртку ~/.config/sway/scripts/sway-session, потому что
+# greetd, в отличие от SDDM, не выставляет XDG_CURRENT_DESKTOP/XDG_SESSION_TYPE.
+#
+# Установка: см. system/greetd/install.sh и system/greetd/README.md
+
+[terminal]
+# VT для грейтера и затем для сессии. Дефолт Debian; greetd.service уже
+# содержит Conflicts=getty@tty7.service. Для tty1 нужен drop-in с
+# Conflicts=getty@tty1.service — без него greetd и getty будут драться.
+vt = 7
+
+[general]
+# Прочитать /etc/profile и ~/.profile перед командой, как login-сессия.
+# Оттуда приходят PATH, QT_QPA_PLATFORMTHEME=gtk3, XCURSOR_THEME/XCURSOR_SIZE.
+source_profile = true
+
+[default_session]
+# Обёртка ставит env, пишет stderr в /tmp/greetd-greeter.log и запускает
+# cage + gtkgreet. Логировать обязательно: stderr грейтера уходит на tty7,
+# а не в journal.
+command = "/etc/greetd/start-greeter.sh"
+user = "_greetd"

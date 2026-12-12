@@ -1,0 +1,30 @@
+@theme "adwaita-dark"
+
+configuration {
+    font:            "JetBrains Mono 11";
+    show-icons:      true;
+    /* Иконки для всех меню rofi — Papirus-Dark (раньше был breeze-dark). */
+    icon-theme:      "Papirus-Dark";
+    matching:        "fuzzy";
+
+    display-window:  "Окна";
+    display-drun:    "Приложения";
+    display-run:     "Команда";
+    display-ssh:     "SSH";
+    display-combi:   "Всё";
+
+    /* В переключателе окон: класс приложения и заголовок */
+    window-format:   "{c}   {t}";
+    drun-display-format: "{name}";
+
+    modi:            "window,drun,run,combi";
+    combi-modes:     "window,drun,run";
+
+    /* Мышь: наведение подсвечивает строку, один клик сразу выполняет её.
+     * По умолчанию в rofi 2.0 клик только выбирает, а выполняет
+     * двойной клик (me-accept-entry: MouseDPrimary) — из-за этого меню
+     * казалось работающим только с Enter. */
+    hover-select:    true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
+}
