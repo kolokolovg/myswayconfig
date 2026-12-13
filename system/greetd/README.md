@@ -37,35 +37,49 @@
    sudo ./system/greetd/install.sh
    ```
 
-3. Если sddm ещё установлен — выключить его, включить greetd (не останавливая
-   сессию вручную). `install.sh` из шага 2 включает greetd сам, так что здесь
-   достаточно проверить:
+3. Если прежний DM (`sddm` и т.п.) ещё установлен — выключить его и включить
+   greetd, не останавливая сессию вручную. `install.sh` из шага 2 включает
+   greetd сам, так что здесь достаточно проверить:
 
    ```bash
-   sudo systemctl disable sddm   # только если sddm ещё установлен
-   sudo systemctl enable greetd  # повторно — безвредно
-   systemctl is-enabled greetd sddm
+   sudo systemctl disable <старый-dm>   # только если он ещё установлен
+   sudo systemctl enable greetd         # повторно — безвредно
+   systemctl is-enabled greetd
    readlink -f /etc/systemd/system/display-manager.service
    ```
 
-   Ожидается: `greetd` — enabled, `sddm` — disabled, alias ведёт на
+   Ожидается: `greetd` — enabled, alias ведёт на
    `/usr/lib/systemd/system/greetd.service`.
+
+   На этой машине `sddm` уже вычищен 2026-12-12, поэтому строки про него
+   не нужны: после удаления пакета DM алиас `display-manager.service`
+   снимается, и `greetd` надо включить заново (`install.sh` это делает).
 
 4. Перезагрузка. Проверить: экран входа с обоями и тёмной панелью, вход
    работает, после входа `pgrep -a Xorg` и `pgrep -a cage` пусты, в сессии
    только `greetd`.
 
-## Откат
+## Если грейтер не поднялся
 
-Если грейтер не поднялся: Ctrl+Alt+F2, вход в TTY, затем
+Ctrl+Alt+F2, вход в TTY. Дальше на выбор:
 
-```bash
-sudo systemctl disable greetd
-sudo systemctl enable sddm
-sudo reboot
-```
+- **Временно без грейтера** (система останется на getty, вход по текстовой
+  консоли):
 
-SDDM специально не удаляем, пока новый вход не проверен.
+  ```bash
+  sudo systemctl disable greetd
+  sudo reboot
+  ```
+
+  Вернуть экран входа: `sudo systemctl enable greetd` (или
+  `sudo ./system/greetd/install.sh`).
+
+- **Другой дисплей-менеджер**: сначала поставить его пакетом, затем включить.
+  `purge` DM-пакета снимает алиас `display-manager.service`, поэтому после
+  смены DM проверьте `systemctl is-enabled`, а не только установку пакета.
+
+На этой машине альтернативного DM нет (`sddm` удалён 2026-12-12), так что
+откат — это либо getty, либо установка нового пакета DM.
 
 ## Заметки
 

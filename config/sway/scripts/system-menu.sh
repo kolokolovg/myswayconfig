@@ -6,8 +6,9 @@
 # ингибитор простоя) свёрнуты в один пункт-шестерёнку рядом с часами.
 #
 # «Не гасить экран» держится основным swayidle: при включении он
-# перезапускается без `timeout 300` (DPMS не срабатывает), при выключении — с
-# ним. before-sleep (swaylock) сохраняется в обоих случаях.
+# перезапускается без `timeout` (ни DPMS, ни блокировка по простою не
+# срабатывают), при выключении — с ними. before-sleep (swaylock) сохраняется
+# в обоих случаях.
 #
 # Зависимости: rofi, notify-send, powerprofilesctl, bluetoothctl, blueman,
 # swayidle, util-linux (setsid).
@@ -120,6 +121,7 @@ toggle_bluetooth() {
 SWAYIDLE_FULL=(
     swayidle -w
     timeout 300 'swaymsg "output * dpms off"'
+    timeout 600 'swaylock -f -c 1e1e1e'
     resume 'swaymsg "output * dpms on"'
     lock 'swaylock -f -c 1e1e1e'
     before-sleep 'swaylock -f -c 1e1e1e'
@@ -157,7 +159,7 @@ restart_swayidle() { # $1 = full|keep
 toggle_idle() {
     if idle_inhibited; then
         restart_swayidle full
-        notify "Экран снова гаснет через 5 минут" chronometer
+        notify "Экран гаснет через 5 минут, блокировка через 10" chronometer
     else
         restart_swayidle keep
         notify "Экран не гаснет" object-visible
