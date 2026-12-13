@@ -107,16 +107,6 @@ AGENTS.md                   контекст проекта для ассист�
   `source_profile = true`. В текущей сессии переменную задним числом не
   поменять — нужен перелогин.
 
-## Чего здесь нет (не версионируется)
-
-- `waybar/backup-*` и любые `*.bak-*`, `*~` — личные резервные копии правок;
-- логи `~/.local/share/sway/logs/` — runtime;
-- `config/mimeapps.list` и `thunar.xml` — app-state (см. выше);
-- `waybar/menus/power-profile.xml` — генерируется при старте бара;
-- `gtk-3.0/bookmarks` и `gtk-4.0/servers` (личные пути и SMB-ссылки
-  файлового диалога GTK);
-- шрифты, обои и прочие системные файлы.
-
 ## Развёртывание
 
 Сначала бэкап текущих конфигов:
@@ -255,35 +245,3 @@ papirus-icon-theme qt5-gtk-platformtheme qt6-gtk-platformtheme
 - Flatpak-приложения: `org.keepassxc.KeePassXC` (автозапуск в сессии),
   `com.interversehq.qView` (просмотр изображений по умолчанию),
   `org.kde.okular` (PDF по умолчанию).
-
-## Приложения, заменившие KDE
-
-| Было (KDE) | Сейчас |
-|---|---|
-| dolphin | thunar |
-| konsole | foot |
-| kate | gnome-text-editor |
-| okular | okular (flatpak; PDF по умолчанию) |
-| ark | file-roller + thunar-archive-plugin |
-| gwenview | qView (flatpak, обработчик по умолчанию); swayimg установлен |
-| kcalc | gnome-calculator |
-| kcharselect | gucharmap |
-| kde-spectacle | grim + slurp + swappy (биндинги `Print`) |
-| partitionmanager | gparted |
-| plasma-systemmonitor, kinfocenter | btop |
-| print-manager | system-config-printer |
-| skanpage | simple-scan |
-| usb-creator-kde | usb-creator-gtk |
-| syncthingtray-kde-plasma | syncthingtray |
-| plasma-nm | nmcli + `network-menu.sh` |
-| bluedevil | blueman + `system-menu.sh` |
-| powerdevil | power-profiles-daemon + `system-menu.sh` |
-| kscreen | kanshi + wlr-randr |
-| kscreenlocker | swaylock |
-| knighttime | wlsunset + `nightlight.sh` |
-
-## История репозитория
-
-Репозиторий публичный: `kolokolovg/myswayconfig`. 2026-12-13 история переписана
-в один корневой GPG-подписанный коммит; старые SHA из ветки убраны, но GitHub
-может ещё отдавать их из кэша по прямому адресу.
